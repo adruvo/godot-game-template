@@ -35,6 +35,7 @@ first public build and never after.
 All ids are in `src/data/game_config.gd`:
 
 - `STEAM_APP_ID`: the Steam app id (480 is Valve's test app; fine until the real one exists).
+  Run `tools\fetch_godotsteam.cmd` once so the Steam extension is there.
 - `DLC_APP_IDS`: game code id to Steam DLC app id.
 - `FULL_UNLOCK_PRODUCT`: product id of the mobile unlock, the same id as in Google Play.
 - `STORE_ITEMS`: game code id to Steam Inventory item definition id.

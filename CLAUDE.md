@@ -37,6 +37,8 @@ tools\screenshots.cmd                the same at 1920x1080, 1280x800 and 2560x10
 tools\bench.cmd [count]              performance bench
 tools\build_theme.cmd                regenerate src\ui\theme\main_theme.tres
 tools\export.cmd [demo]              release builds in build\
+tools\fetch_godotsteam.cmd           download the GodotSteam binaries (once per clone)
+tools\steam_check.cmd                check the Steam adapter against the running Steam client
 ```
 
 `GODOT_BIN` overrides the Godot executable. Lint needs `pip install "gdtoolkit==4.5.0"`.
@@ -69,6 +71,15 @@ tools\export.cmd [demo]              release builds in build\
   `Variant` and check `is_instance_valid` first (see `ObjectPool.acquire`).
 - gdtoolkit 4.5.0 parses everything used here, including typed dictionaries. If a newer
   syntax breaks `gdformat`, avoid the syntax.
+
+## Steam
+
+- Read `docs/steam-integration.md` before touching `src/platform/steam_*.gd`.
+- The binaries in `addons/godotsteam/win64` and `linux64` are fetched, never committed.
+- Tools run with `NO_STEAM=1`. Only `tools\steam_check.cmd` uses the real Steam client; run
+  it after every change to `SteamBackend` or `SteamLobby` and keep `FakeSteam` equal to the
+  real signatures. It must not print or store the Steam id or the player's name.
+- Steam answers arrive in `tick()`. `FakeSteam` does the same; tests pump with `tick()`.
 
 ## Changing shared pieces
 

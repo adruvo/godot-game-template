@@ -12,8 +12,10 @@ see [docs/new-game.md](docs/new-game.md).
 - **Settings**: volumes, window mode, vsync, UI scale, language, reduced motion, screen
   shake, color-safe palette, input remapping. Applied at boot.
 - **Platform**: one interface for achievements, stats, DLC ownership, leaderboards and a
-  hosted item store. Local `NullBackend` everywhere, `SteamBackend` adapter for GodotSteam
-  (binaries not included).
+  hosted item store. Local `NullBackend` everywhere, `SteamBackend` for the GodotSteam
+  GDExtension, checked against the real Steam client (`docs/steam-integration.md`). Run
+  `tools\fetch_godotsteam.cmd` once per clone: the Steam binaries are not in git. Co-op
+  lobbies and Steam networking through `Platform.backend.lobby()`.
 - **Store**: `Entitlements` answers `is_full_game()`, `owns_dlc(id)`, `owns(product)`. Premium
   + demo + DLC on Steam, free with one unlock purchase on mobile.
 - **UI**: themed main menu, settings, pause menu, confirm dialog, toast and scene fade, all
