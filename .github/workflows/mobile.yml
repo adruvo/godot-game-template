@@ -61,6 +61,14 @@ jobs:
           sh tools/fetch_godotsteam.sh
           sh tools/fetch_play_billing.sh
 
+      - name: Gradle downloads
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches/modules-2
+            ~/.gradle/wrapper
+          key: gradle-godot-${{ env.GODOT_VERSION }}-${{ hashFiles('addons/mobile_export/plugin.gd') }}
+
       - name: Debug key (made here, worth nothing)
         run: |
           keytool -genkeypair -keystore "$RUNNER_TEMP/debug.keystore" -storepass android \
@@ -75,7 +83,13 @@ jobs:
         run: |
           mkdir -p build/android
           godot --headless --path . --import || true
-          godot --headless --path . --install-android-build-template --export-debug "Android Debug"
+          # Maven Central answers "too many requests" to busy runners now and then.
+          for attempt in 1 2 3; do
+            godot --headless --path . --install-android-build-template --export-debug "Android Debug" || true
+            if ls build/android/*.apk >/dev/null 2>&1; then break; fi
+            echo "No build yet, attempt $attempt of 3"
+            sleep 60
+          done
           ls -la build/android
           test -s build/android/*-debug.apk
 
@@ -136,6 +150,15 @@ jobs:
           sh tools/fetch_godotsteam.sh
           sh tools/fetch_play_billing.sh
 
+      - name: Gradle downloads
+        if: steps.key.outputs.ready == 'true'
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches/modules-2
+            ~/.gradle/wrapper
+          key: gradle-godot-${{ env.GODOT_VERSION }}-${{ hashFiles('addons/mobile_export/plugin.gd') }}
+
       - name: Export
         if: steps.key.outputs.ready == 'true'
         env:
@@ -148,7 +171,13 @@ jobs:
           sed -i "s/^version\/code=.*/version\/code=$GITHUB_RUN_NUMBER/" export_presets.cfg
           mkdir -p build/android
           godot --headless --path . --import || true
-          godot --headless --path . --install-android-build-template --export-release "Android Play"
+          # Maven Central answers "too many requests" to busy runners now and then.
+          for attempt in 1 2 3; do
+            godot --headless --path . --install-android-build-template --export-release "Android Play" || true
+            if ls build/android/*.aab >/dev/null 2>&1; then break; fi
+            echo "No build yet, attempt $attempt of 3"
+            sleep 60
+          done
           jarsigner -verify build/android/*.aab | grep -q "jar verified"
           ls -la build/android
 
