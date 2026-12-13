@@ -62,6 +62,22 @@ func test_pause_key_opens_menu_pauses_tree_and_escape_resumes() -> void:
 	assert_object(runner.find_child("PauseMenu", true, false)).is_null()
 
 
+func test_leaving_the_app_opens_a_visible_pause_menu_and_back_closes_it() -> void:
+	var runner: GdUnitSceneRunner = scene_runner(GAME)
+	await runner.simulate_frames(2)
+	var was_automated: bool = DevTools.force_automated
+	DevTools.force_automated = false
+	# The way the engine sends it: to the whole tree, which is locked meanwhile.
+	get_tree().root.propagate_notification(NOTIFICATION_APPLICATION_PAUSED)
+	await runner.simulate_frames(4)
+	DevTools.force_automated = was_automated
+	assert_object(runner.find_child("PauseMenu", true, false)).is_not_null()
+	Mobile.press_back()
+	await runner.simulate_frames(3)
+	assert_object(runner.find_child("PauseMenu", true, false)).is_null()
+	assert_bool(get_tree().paused).is_false()
+
+
 func test_sim_does_not_advance_while_paused() -> void:
 	var runner: GdUnitSceneRunner = scene_runner(GAME)
 	await runner.simulate_frames(2)

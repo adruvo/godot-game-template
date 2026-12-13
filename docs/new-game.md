@@ -20,7 +20,7 @@ git remote set-url origin https://github.com/adruvo/my-game.git
 | --- | --- |
 | `project.godot` | `config/name`, `config/custom_user_dir_name` (save folder name), `config/version` |
 | `src/data/game_config.gd` | `GAME_ID` |
-| `export_presets.cfg` | the four `export_path` values, `application/product_name`, `application/file_description` |
+| `export_presets.cfg` | every `export_path`, `application/product_name`, `application/file_description`, `package/unique_name`, `package/name`, `application/bundle_identifier` (the app id is fixed forever after the first upload to a store) |
 | `tools/export.cmd` | output file names (`GameTemplate.exe`, `GameTemplate.x86_64`, demo names) |
 | `.github/workflows/ci.yml` | the same output file names in the export and run steps |
 | `ci/steam/*.vdf` | nothing to rename, only ids (next step) |
@@ -62,10 +62,11 @@ Keep `SceneRouter.GAME` pointing at the new game scene. Keep the pattern: the vi
 3. Shape the save: edit `SaveMigrations.defaults()`. If the template's v1 to v3 history is
    not wanted, reset to a single version 1 with one fixture before the first release. After
    a release, only add versions.
-4. Change the look in `src/ui/theme/palette.gd` and `theme_builder.gd`, run
+4. Draw the app icon in `tools/icon_art.gd` and run `tools\build_icon.cmd`.
+5. Change the look in `src/ui/theme/palette.gd` and `theme_builder.gd`, run
    `tools\build_theme.cmd`, commit the regenerated `main_theme.tres`.
-5. Replace the generated sounds: `Audio.register(&"ui_click", preload(...))` and so on.
-6. Extend `tools/autoplay.gd` so the smoke walk covers the new game, then look at the
+6. Replace the generated sounds: `Audio.register(&"ui_click", preload(...))` and so on.
+7. Extend `tools/autoplay.gd` so the smoke walk covers the new game, then look at the
    screenshots.
 
 ## 6. Check
@@ -77,6 +78,8 @@ tools\coverage_report.cmd
 tools\screenshots.cmd
 tools\export.cmd
 ```
+
+For phones follow `docs/mobile.md`: `tools\android.cmd debug`, then `run`.
 
 All green, screenshots reviewed at 1920x1080, 1280x800 and ultrawide, then push and check
 the Actions run.

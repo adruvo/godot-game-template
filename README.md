@@ -45,6 +45,7 @@ tools\coverage_report.cmd         every non-view class has a test
 tools\autoplay.cmd                scripted playtest, screenshots in out\autoplay
 tools\autoplay.cmd 1280x800       the same at Steam Deck size
 tools\bench.cmd 5000              performance bench with 5000 pooled objects
+tools\android.cmd debug           Android debug APK, then: tools\android.cmd run
 tools\export.cmd                  Windows + Linux builds in build\
 tools\export.cmd demo             demo builds (feature tag "demo")
 ```
@@ -58,6 +59,7 @@ Run the game: open the project in Godot and press F5, or
 - [docs/testing.md](docs/testing.md): tests, lint, visual playtest, bench, CI
 - [docs/release.md](docs/release.md): Steam demo and DLC, SteamPipe, leaderboards, item
   store, Google Play unlock, what needs the owner's accounts
+- [docs/mobile.md](docs/mobile.md): Android and iOS builds, signing, the purchase
 - [docs/new-game.md](docs/new-game.md): exact steps to start a new game from the template
 - [CLAUDE.md](CLAUDE.md): conventions for coding agents
 
