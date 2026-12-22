@@ -103,8 +103,6 @@ func _on_pickup() -> void:
 	_score.pivot_offset = _score.size * 0.5
 	Juice.punch(_score, 0.25)
 	_field.add_ring(_sim.player)
-	_shake.add_trauma(0.4)
-	HitStop.trigger(get_tree(), 0.04)
 	Audio.play_sfx(&"pickup", 0.06)
 	Platform.backend.add_stat_int(GameConfig.STAT_PICKUPS, 1)
 	if _sim.score == 1:
